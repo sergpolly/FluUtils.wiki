@@ -1,5 +1,5 @@
 Welcome to the FluWiki!
 
-(1) SNP-KD analysis
+(1) [SNP-KD analysis](https://github.com/sergpolly/FluUtils/wiki/SNP-KD-analysis-for-Flu-genome)
 
 (2) FluDB coding part alignment
