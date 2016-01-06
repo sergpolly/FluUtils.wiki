@@ -4,4 +4,4 @@ Welcome to the FluWiki!
 
 (2) [FluDB coding part alignment](https://github.com/sergpolly/FluUtils/wiki/FluDB-coding-part-alignment)
 
-(3) [RNA-loci association analysis]
+(3) [RNA-loci association analysis](https://github.com/sergpolly/FluUtils/wiki/loci-RNA-association)
