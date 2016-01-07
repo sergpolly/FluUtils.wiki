@@ -1,6 +1,6 @@
 ### Available scripts with brief description
 
-* `filter_fludb.py` takes fasta files with the piles of influenza segments downloaded from [fludb.org](fludb.org) and filters out "corrupted" sequences. Corrupted in this case are the sequences that are too short, has too much undefined nucleotides, etc. Filtered sequences are written in separate files one for each segment.
+* `filter_fludb.py` takes fasta files with the piles of influenza segments downloaded from [fludb.org](www.fludb.org) and filters out "corrupted" sequences. Corrupted in this case are the sequences that are too short, has too much undefined nucleotides, etc. Filtered sequences are written in separate files one for each segment.
 
 * `align_coding_seq.py` takes filtered fasta files for each segment, identifies coding part for each sequence in the file and aligns these coding sequences. Coding part is identified with primers that stored in separate files for each segment, where primer is merely a ~20-30nt long of a piece of the consensus coding sequence from 3' and 5' ends. Some of the sequences are discarded during the alignment step, due to deletions in the sequence body, poor primer matching, etc. Resulted alignments are written in separate file for each segment.
 
