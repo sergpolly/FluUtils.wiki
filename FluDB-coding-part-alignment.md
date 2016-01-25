@@ -13,6 +13,7 @@
 ### Trying to do some Lab-journaling using python notebook updated capabilities ...
 [ipy-example](http://htmlpreview.github.com/sergpolly/FluUtils/blob/master/wiki_materials/Untitled.html)
 
+[xxx](https://raw.githubusercontent.com/sergpolly/FluUtils/master/wiki_materials/Untitled.html)
 
 
 ### Extra notes
