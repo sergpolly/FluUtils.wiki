@@ -11,11 +11,7 @@
 * `characterize_8_alignments.py` takes all 8 MSA for all influenza segments and prints brief statistical report. Report includes MSA's size and length, number and fraction of variable positions, significantly variable positions, the most variable one, and gaps info (gaps are allowed only near the 3' and 5' ends of the coding sequence). The script also calculates the consensus of the coding sequence and stores it in a separate fasta file (all 8 segments).
 
 ### Trying to do some Lab-journaling using python notebook updated capabilities ...
-[ipy-example](http://htmlpreview.github.com/?http://github.com/sergpolly/FluUtils/blob/master/wiki_materials/Untitled.html)
-
-
-
-[xxx](https://raw.githubusercontent.com/sergpolly/FluUtils/master/wiki_materials/Untitled.html)
+[ipy-example](http://htmlpreview.github.io/?http://github.com/sergpolly/FluUtils/blob/master/wiki_materials/Untitled.html)
 
 
 ### Extra notes
