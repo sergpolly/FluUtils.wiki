@@ -10,6 +10,9 @@
 
 * `characterize_8_alignments.py` takes all 8 MSA for all influenza segments and prints brief statistical report. Report includes MSA's size and length, number and fraction of variable positions, significantly variable positions, the most variable one, and gaps info (gaps are allowed only near the 3' and 5' ends of the coding sequence). The script also calculates the consensus of the coding sequence and stores it in a separate fasta file (all 8 segments).
 
+* `get_loci_of_interest.py` takes 8 MSA alignments for all influenza segments, reference flu genome and generates a list of interesting positions in the genome, that must be tested for association with RNA structure down the road. The script extracts detailed codon-level and AminoAcid-level information about all mutations present in the alignment. Extracted information can be further used for the criteria of loci selection.
+
+
 ### Trying to do some Lab-journaling using python notebook updated capabilities ...
 [ipy-example](http://htmlpreview.github.io/?http://github.com/sergpolly/FluUtils/blob/master/wiki_materials/Untitled.html)
 
