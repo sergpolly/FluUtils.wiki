@@ -30,7 +30,69 @@ It is a Mixed Integer Programming (MIP) problem, with the objective function `F(
     0<= a_2 + a_3 + a_4 <=1
     0<= a_2 + a_5 <=1,
 
-i.e., _1_ and _2_ are not allowed at the same time, _2_,_3_,_4_ - as well, yet both _1_,_3_ and _1_,_4_ combinations are permitted, similarly combination _2_,_5_ is prohibited, while _5_ can combine with any of _1_,_3_,_4_.
+i.e., _1_ and _2_ are not allowed at the same time, _2_,_3_,_4_ - as well, yet both _1_,_3_ and _1_,_4_ combinations are permitted, similarly combination _2_,_5_ is prohibited, while _5_ can combine with any of _1_,_3_,_4_. Both this formalism and vocal description make sense, however it is hard to generate such a set of inequalities programmatically. Instead, we use an equivalent pair-wise overlap constraints. Considering the same example the set of constraint inequalities would be:
 
+    0<= a_1 + a_2 <=1 (1)
+    0<= a_2 + a_3 <=1 (2)
+    0<= a_2 + a_4 <=1 (3)
+    0<= a_2 + a_5 <=1 (4)
+    0<= a_3 + a_4 <=1 (5)
 
+Similar inequalities split into pairs. Equivalency can be demonstrated by example: summing inequalities (2),(3), and `a_3+a_4 = a_3+a_4` yields:
+
+    0 <= 2*a_2 + 2*a_3 + 2*a_4 <= 2 + (a_3+a_4),
+
+using (5), this turns into
+
+    0 <= a_2 + a_3 + a_4 <= 3/2,
+
+which is equivalent to `0 <= a_2 + a_3 + a_4 <= 1`, because all variables `a_i` are binary, i.e. either 1 or 0. Thus we arrived at condensed form of constraint inequalities that is easier to argue about. Yet, demonstrated pair-wise form of constraints is easy to generate programmatically, so it'll be used in the corresponding section of the scripts.
+
+It is also important to mention the difference between the hairpins' overlap matrix `OM` and the matrix of constraint coefficients derived from either condensed or pair-wise form of constraints. As it turned out, the two can be confused after a break in influenza research quite easily. Confusion can actually lead to reasonable results, affecting selection of hairpins. Example of the results:
+
+     ...((..))........................... -2
+     .......((((((....))))))............. -6
+     ...........((..))................... -2
+     ............(((..)))................ -3
+     ......................(((...)))..... -3
+
+     ...((..))...(((..)))..(((...)))..... -2-3-3=-8
+
+if by a strange coincidence largest hairpins would have more favorable MFE, then
+
+     ...((..))........................... -2
+     .......((((((....))))))............. -11
+     ...........((..))................... -2
+     ............(((..)))................ -3
+     ......................(((...)))..... -3
+
+     .......((((((....))))))............. -11
+
+In case _4_ and _5_ would be longer, and overlap, then for example:
+ble MFE, then
+
+     ...((..))........................... -2
+     .......((((((....))))))............. -6
+     ...........((..))................... -2
+     ............((((..)))).............. -4
+     ....................((((...))))..... -4
+
+     ...((..))..((..))...((((...))))..... -2-2-4=-8
+
+For this particular example straightforward constrains would yield:
+
+    0<= a_1 + a_2 <=1
+    0<= a_2 + a_3 + a_4 <=1
+    0<= a_2 + a_4 + a_5 <=1,
+
+whereas the pair-wise form would produce:
+
+    0<= a_1 + a_2 <=1 (1)
+    0<= a_2 + a_3 <=1 (2)
+    0<= a_2 + a_4 <=1 (3)
+    0<= a_2 + a_5 <=1 (4)
+    0<= a_3 + a_4 <=1 (5)
+    0<= a_4 + a_5 <=1 (6)
+
+where (2),(4) and (5) can be again turned to `0<= a_2 + a_3 + a_4 <=1`, and (3),(4) and (6) - into `0<= a_2 + a_4 + a_5 <=1`. With this we can conclude out remark on the MIP problem for RNA folding and update `flu_module` accordingly.
 
