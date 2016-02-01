@@ -11,3 +11,5 @@ Welcome to the FluWiki!
 
 Latest version of glpk(4.57) and ViennaRNA(2.2.0) have been installed and tested.
 glpk path changed to `$HOME/local` now.
+
+Python packages installation commands using [pip](https://github.com/sergpolly/FluUtils/wiki/loci-RNA-association)
